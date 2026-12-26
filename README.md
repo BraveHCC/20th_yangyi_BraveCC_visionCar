@@ -1,4 +1,4 @@
-# 20th_yangyi_BraveCC_vision
+# 20th_yangyi_BraveCC_visionCar
 
 第二十届全国大学生智能汽车竞赛 · **室内视觉组（阿克曼转向）** 循迹小车控制代码。
 

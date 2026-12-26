@@ -47,7 +47,7 @@
 | 中断 | 周期/触发 | 服务核 | 处理内容 |
 | --- | --- | --- | --- |
 | `CCU60_CH0` | 10 ms | CPU0 | `pwm_set_duty(STEER, t_steer)`——把主循环算好的舵机占空比输出 |
-| `CCU60_CH1` | 20 ms | CPU0 | `pwm_set_duty(PH1/PH2, 2000)`——两路电机固定占空比 |
+| `CCU60_CH1` | 20 ms | CPU0 | 两路电机 PWM 输出（`PH1` / `PH2`） |
 | `ERU_CH3` | 摄像头 VSYNC | CPU0 | `camera_vsync_handler()` 启动一帧采集 |
 | `DMA_CH5` | DMA 完成 | CPU0 | `camera_dma_handler()` 置采集完成标志 |
 | `UART1 RX` | 字节 | CPU0 | `camera_uart_handler()` 摄像头参数配置 |
@@ -56,8 +56,6 @@
 | `ERU_CH1` | 外部 | CPU0 | `tof_module_exti_handler()` ToF 更新 |
 
 > `CCU61_CH0` / `CCU61_CH1` 的中断函数在 `isr.c` 里保留着，但 `all_pit_init()` 只启动了 CCU60 的两路，因此目前不起作用。
-
-**速度是开环的**：两路电机在 20 ms 中断里被写死 `2000` 占空比，没有编码器、没有速度闭环，车速只靠这一常量决定。
 
 ---
 
@@ -153,7 +151,6 @@ workplace00/                 ← 仓库根（ADS 工作区）
 
 ## 六、说明与注意事项
 
-- **速度开环**：两路电机固定 `2000` 占空比（20 ms 中断里写死），没有编码器反馈；要提速或做速度闭环需要自行加编码器与 PID。
 - **未接入的功能**：圆环 `check_circle()/run_circle()`、车库 `check_garage()/run_garage()`、图像防撞 `hit_protect()` 在主流程中均被注释；`CCU61_CH0/CH1` 中断未启动；无线串口与 GNSS 只接了库回调，没有业务代码。
 - **`param.c` 必须随机械结构重新标定**：它是逆透视查找表，改摄像头安装或分辨率后需重新生成，否则 `map_x/map_y` 与像素坐标不再对应。
 - **源码编码**：工程默认 GBK（`.settings` 未见编码例外项），**不要整目录批量转码**。

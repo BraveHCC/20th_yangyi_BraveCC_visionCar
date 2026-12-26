@@ -1,0 +1,14 @@
+# Eclipse / ADS 工作区缓存（体积大、含本机绝对路径）
+.metadata/
+
+# ADS / Eclipse 编译产物
+Debug/
+.ads/
+*.launch
+
+# 系统与编辑器临时文件
+Thumbs.db
+desktop.ini
+.DS_Store
+*.bak
+*.tmp
